@@ -1,0 +1,28 @@
+name: Red Dead Redemption
+short: RDR
+order: 2
+color: "#5c130d"
+summary: Player, horse, weapon, vehicle, teleport, spawner and world options in a menu styled after the game.
+version: "1.1"
+released: 2025-08-19
+icon: ./icon.png
+menus:
+  - { image: ./menu.png }
+builds:
+  - { name: RDR, build: 1.0.42.46611 }
+downloads:
+  - { label: Download, file: Rampage.zip, size: 4.9 MB }
+install:
+  - Download the ZIP file and extract it
+  - Copy `RampageFiles` and `Rampage.asi` into your game directory
+note: Using a beta version? Always merge the new `RampageFiles` with your current one instead of replacing it.
+changelog:
+  - Added experimental First-Person Camera (visual only, no shooting)
+  - Fixed an issue where using a custom hat interfered with climbing
+  - Fixed an issue where using a custom hat interfered with using the lasso
+  - Fixed an issue where No Reload wouldn’t work while blind firing
+  - Added Time Warp option to increase game speed
+  - Fixed an issue where some persistent hotkeys were incorrectly loaded
+  - General improvements and internal fixes
+links:
+  - { label: Nexus Mods, url: "https://www.nexusmods.com/reddeadredemption/mods/520" }

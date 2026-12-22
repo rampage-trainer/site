@@ -1,0 +1,22 @@
+name: Resident Evil Village
+short: RE8
+order: 8
+color: "#6b5c36"
+summary: Player, weapon, teleport, enemies and game options in one menu.
+version: "Preview 1.0"
+released: 2026-09-27
+icon: ./icon.png
+menus:
+  - { image: ./menu.png }
+builds:
+  - { name: Resident Evil Village, build: 1.2.3.9 }
+downloads:
+  - { label: Download preview, file: Rampage.zip, size: 1.0 MB }
+  - { label: REFramework, url: "https://github.com/praydog/REFramework-nightly/releases" }
+requirements:
+  - REFramework, preferably a recent nightly build
+install:
+  - Install REFramework
+  - Download the ZIP file and extract it
+  - Copy `RampageFiles` and `RampageRE8.dll` into the plugins folder of REFramework
+note: Using a beta version? Always merge the new `RampageFiles` with your current one instead of replacing it.

@@ -1,0 +1,76 @@
+---
+import { getImage, Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Builds from '../components/Builds.astro';
+import Downloads from '../components/Downloads.astro';
+import Top from '../components/Top.astro';
+import { getGames, inline, isoDate, releaseDate, versionLabel, type Game } from '../lib/games';
+
+export async function getStaticPaths() {
+  const games = await getGames();
+  return games.map((game) => ({ params: { game: game.id }, props: { game, games } }));
+}
+const { game, games } = Astro.props as { game: Game; games: Game[] };
+const { data } = game;
+const icon = await getImage({ src: data.icon, width: 256, format: 'png' });
+---
+<Base title={`Rampage Trainer for ${data.name}`} description={`Download Rampage Trainer for ${data.name}. ${data.summary}`} color={data.color} icon={icon.src}>
+  <Top games={games} current={game.id} />
+  <main>
+    <section class="band field hero">
+      <div>
+        <h1>{data.name}</h1>
+        <p class="lead">{data.summary}</p>
+        <Downloads game={game} />
+        <p>{versionLabel(game)}, released <time datetime={isoDate(game)}>{releaseDate(game)}</time></p>
+        <Builds game={game} />
+      </div>
+      <div class="shots">
+        {data.menus.map((m) => (
+          <figure>
+            <Image src={m.image} alt={`Rampage menu in ${data.name}${m.label ? `, ${m.label} version` : ''}`} width={440} densities={[1, 1.5]} loading="eager" />
+            {m.label && <figcaption>{m.label}</figcaption>}
+          </figure>
+        ))}
+      </div>
+    </section>
+    <div class="band cols">
+      <section id="install">
+        <h2>Install</h2>
+        <ol>{data.install.map((s) => <li set:html={inline(s)} />)}</ol>
+        {data.note && <p class="note" set:html={inline(data.note)} />}
+      </section>
+      {data.requirements.length > 0 && (
+        <section>
+          <h2>Requirements</h2>
+          <ul>{data.requirements.map((s) => <li set:html={inline(s)} />)}</ul>
+        </section>
+      )}
+      {data.extra && (
+        <section>
+          <h2>{data.extra.title}</h2>
+          <p>{data.extra.text}</p>
+          <ol>{data.extra.steps.map((s) => <li set:html={inline(s)} />)}</ol>
+        </section>
+      )}
+      {data.changelog.length > 0 && (
+        <section id="changelog">
+          <h2>What’s new</h2>
+          <ul>{data.changelog.map((n) => <li>{n}</li>)}</ul>
+        </section>
+      )}
+      <section>
+        <h2>Links</h2>
+        <ul class="links">
+          {data.links.map((l) => <li><a href={l.url}>{l.label}</a></li>)}
+          <li><a href={`https://github.com/rampage-trainer/${game.id}/releases`}>All releases on GitHub</a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+</Base>
+<script>
+  // On narrow screens, bring the current game into view in the top bar.
+  const current = document.querySelector<HTMLElement>('.top [aria-current]');
+  if (current) current.parentElement!.scrollLeft = current.offsetLeft - 60;
+</script>

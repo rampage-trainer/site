@@ -1,0 +1,18 @@
+---
+// The legal notice exists only once src/data/operator.json is filled in.
+import Text from '../layouts/Text.astro';
+import operator from '../data/operator.json';
+
+export function getStaticPaths() {
+  if (!operator.name) {
+    console.warn('[legal] No legal notice: fill in src/data/operator.json to publish one.');
+    return [];
+  }
+  if (!operator.address.length || !operator.email) throw new Error('src/data/operator.json needs name, address and email.');
+  return [{ params: { notice: 'legal-notice' } }];
+}
+---
+<Text title="Legal notice" description="Who runs the Rampage Trainer website.">
+  <p>{operator.name}<br />{(operator.address as string[]).map((line) => <>{line}<br /></>)}</p>
+  <p>Email: <a href={`mailto:${operator.email}`}>{operator.email}</a></p>
+</Text>

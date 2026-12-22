@@ -1,0 +1,24 @@
+name: Grand Theft Auto IV
+short: GTA IV
+order: 4
+color: "#4b5054"
+summary: Player, weapon, vehicle, teleport, spawner and world options for the Complete Edition.
+version: "Preview 1.0"
+released: 2026-07-04
+icon: ./icon.png
+menus:
+  - { image: ./menu.png }
+builds:
+  - { name: GTA IV + EFLC, build: 1.2.0.59 }
+downloads:
+  - { label: Download preview, file: Rampage.zip, size: 2.0 MB }
+requirements:
+  - Aru’s ScriptHook (`ScriptHook.dll`)
+  - ASI Loader (`dinput8.dll`)
+  - "Compatibility Patch for GTA IV: Complete Edition (`aCompleteEditionHook.asi`)"
+  - "Optional but highly recommended: Fusion Fix"
+install:
+  - Install the required files listed on this page
+  - Download the ZIP file and extract it
+  - Copy `RampageFiles` and `Rampage.asi` into your game directory
+note: Using a beta version? Always merge the new `RampageFiles` with your current one instead of replacing it.

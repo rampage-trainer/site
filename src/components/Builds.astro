@@ -1,0 +1,14 @@
+---
+import type { Game } from '../lib/games';
+const { game } = Astro.props as { game: Game };
+const status = { supported: 'Supported', updating: 'Update in progress', unsupported: 'Not supported' };
+---
+<dl class="builds">
+  {game.data.builds.map((b) => (
+    <div>
+      <dt>{b.name}</dt>
+      <dd>Game build {b.build}</dd>
+      <dd class={b.status}>{status[b.status]}</dd>
+    </div>
+  ))}
+</dl>

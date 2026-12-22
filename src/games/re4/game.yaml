@@ -1,0 +1,26 @@
+name: Resident Evil 4
+short: RE4
+order: 9
+color: "#8c2024"
+summary: Player, weapon, teleport, partner, enemies and game options in one menu.
+version: "Preview 1.1"
+released: 2026-09-25
+icon: ./icon.png
+menus:
+  - { image: ./menu.png }
+builds:
+  - { name: Resident Evil 4, build: 1.5.9.0 }
+downloads:
+  - { label: Download preview, file: Rampage.zip, size: 1.3 MB }
+  - { label: REFramework, url: "https://github.com/praydog/REFramework-nightly/releases" }
+requirements:
+  - REFramework, preferably a recent nightly build
+install:
+  - Install REFramework
+  - Download the ZIP file and extract it
+  - Copy `RampageFiles` and `RampageRE4.dll` into the plugins folder of REFramework
+note: Using a beta version? Always merge the new `RampageFiles` with your current one instead of replacing it.
+changelog:
+  - "Added Auto Heal"
+  - "Added Auto Parry"
+  - "General Improvements"

@@ -1,0 +1,20 @@
+name: RedM
+short: RedM
+order: 6
+color: "#8a1d13"
+summary: The Red Dead Redemption 2 trainer for your own RedM server, so you can use it together.
+version: "1.6.8"
+released: 2026-08-15
+icon: ./icon.png
+menus:
+  - { image: ./menu.png }
+builds:
+  - { name: RedM, build: 1.0.1491.50 }
+downloads:
+  - { label: Download, file: Rampage_RedM.zip, size: 5.4 MB }
+  - { label: ASI Loader, url: "https://github.com/ThirteenAG/Ultimate-ASI-Loader/releases/download/x64-latest/dinput8-x64.zip" }
+install:
+  - Download Rampage and the ASI Loader, then extract both ZIP files
+  - Copy `RampageFiles`, `Rampage.asi` and `dinput8.dll` into your RedM Application Data folder. By default it’s `%localappdata%/RedM/RedM Application Data/`
+  - Copy the `rampagehook` folder into the resources folder of your RedM server
+  - Add `ensure rampagehook` to your RedM server config

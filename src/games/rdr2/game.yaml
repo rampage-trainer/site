@@ -1,0 +1,28 @@
+name: Red Dead Redemption 2
+short: RDR2
+order: 1
+color: "#a32117"
+summary: Player, horse, weapon, vehicle, teleport, spawner and world options in one menu.
+version: "1.6.8"
+released: 2026-01-04
+icon: ./icon.png
+menus:
+  - { image: ./menu.png, label: Standard }
+  - { image: ./menu-nui.png, label: NUI }
+builds:
+  - { name: RDR2, build: 1.0.1491.50 }
+downloads:
+  - { label: Download, file: Rampage.zip, size: 5.2 MB }
+  - { label: Download NUI, file: RampageNUI.zip, size: 1.5 MB }
+install:
+  - Install the latest `ScriptHookRDR2` with its .asi loader
+  - Download the ZIP file and extract it
+  - Copy `RampageFiles` and `Rampage.asi` into your game directory
+note: Using a beta version? Always merge the new `RampageFiles` with your current one instead of replacing it.
+changelog:
+  - "Applying an outfit preset to your current player model could cause problems with add-on peds because facial hair was not being overwritten."
+  - "That change has now been reverted. If you want to keep your facial hair when changing outfit presets, hold Shift while scrolling through the presets."
+  - "Old method of adding cigarette cards via spawning chests has been re-added, as the new method caused issues where the cards did not count toward progression."
+  - "You can now customize more parts of the trainer and additionally save custom themes as standalone theme files to RampageFiles\\Themes"
+links:
+  - { label: Nexus Mods, url: "https://www.nexusmods.com/reddeadredemption2/mods/233" }

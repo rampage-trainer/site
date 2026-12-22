@@ -1,0 +1,27 @@
+name: FiveM
+short: FiveM
+order: 5
+color: "#39601f"
+summary: Player, weapon, vehicle, teleport, spawner, spooner and world options for FiveM.
+version: "1.4.6"
+released: 2026-01-13
+icon: ./icon.png
+menus:
+  - { image: ./menu.png }
+builds:
+  - { name: FiveM, build: 1.0.2189.0 to 1.0.3717.0 }
+downloads:
+  - { label: Download, file: Rampage_FiveM.zip, size: 6.1 MB }
+  - { label: Compatibility Patcher, url: /files/FMCP.zip }
+install:
+  - Download the ZIP file and extract it
+  - Copy `RampageFiles` and `Rampage.asi` into your plugins folder inside FiveM Application Data
+note: Using a beta version? Always merge the new `RampageFiles` with your current one instead of replacing it.
+extra:
+  title: Running a newer FiveM build?
+  text: The FiveM Compatibility Patcher (FMCP) makes an existing Rampage build load on FiveM versions that aren’t supported yet.
+  steps:
+    - Start from a fresh download of the latest Rampage for FiveM
+    - Open `FMCP.exe`
+    - Drag `Rampage.asi` into the “Drop File Here” field to patch it for the FiveM build you last ran
+    - Or enter the build number to replace and your target build yourself, for example 3570 to 3751

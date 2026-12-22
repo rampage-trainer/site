@@ -1,0 +1,16 @@
+---
+import { Image } from 'astro:assets';
+import type { Game } from '../lib/games';
+const { games, current } = Astro.props as { games: Game[]; current?: string };
+---
+<header class="top">
+  <a class="brand" href="/"><img src="/icon.png" alt="Rampage home" width="40" height="40" /></a>
+  <nav class="scroll" aria-label="Games">
+    {games.map((g) => (
+      <a href={`/${g.id}/`} aria-current={g.id === current ? 'page' : undefined}>
+        <Image src={g.data.icon} alt="" width={26} height={26} densities={[1, 2]} loading="eager" />
+        <span>{g.data.short}</span>
+      </a>
+    ))}
+  </nav>
+</header>

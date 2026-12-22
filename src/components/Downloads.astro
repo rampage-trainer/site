@@ -1,0 +1,12 @@
+---
+import { downloadUrl, type Game } from '../lib/games';
+const { game } = Astro.props as { game: Game };
+---
+<div class="downloads">
+  {game.data.downloads.map((d) => (
+    <a class="button" href={downloadUrl(game.id, d)}>
+      {d.label}
+      {d.size && <small>{d.size}</small>}
+    </a>
+  ))}
+</div>

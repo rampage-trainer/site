@@ -1,0 +1,39 @@
+---
+import '@fontsource-variable/sofia-sans/index.css';
+import '../styles/site.css';
+import operator from '../data/operator.json';
+interface Props { title: string; description: string; color: string; icon?: string }
+const { title, description, color, icon = '/icon.png' } = Astro.props;
+const canonical = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0b0b0b" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={icon} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(icon, Astro.site)} />
+    <meta name="twitter:card" content="summary" />
+  </head>
+  <body style={`--game:${color}`}>
+    <slot />
+    <footer class="band foot">
+      <p>Project maintained by Rampage Dev</p>
+      <p>Copyright {new Date().getFullYear()} © L-Empire Inc.</p>
+      <nav aria-label="Legal">
+        <a href="/disclaimer/">Disclaimer</a>
+        <a href="/privacy/">Privacy</a>
+        {operator.name && <a href="/legal-notice/">Legal notice</a>}
+        <a href="https://github.com/rampage-trainer">GitHub</a>
+      </nav>
+    </footer>
+  </body>
+</html>

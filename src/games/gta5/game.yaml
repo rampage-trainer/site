@@ -1,0 +1,29 @@
+name: Grand Theft Auto V
+short: GTA V
+order: 3
+color: "#456f22"
+summary: Player, weapon, vehicle, teleport, spawner, spooner and world options for Enhanced and Legacy.
+version: "1.4E / 1.4.6"
+released: 2026-01-04
+icon: ./icon.png
+menus:
+  - { image: ./menu.png }
+builds:
+  - { name: GTA V Enhanced, build: 1.0.1013.17 }
+  - { name: GTA V Legacy, build: 1.0.3717.0 }
+downloads:
+  - { label: Download Enhanced, file: Rampage_Enhanced.zip, size: 6.3 MB }
+  - { label: Download Legacy, file: Rampage_Legacy.zip, size: 6.1 MB }
+install:
+  - Download the ZIP file for your edition and extract it
+  - Copy `RampageFiles` and `Rampage.asi` into your game directory
+note: Using a beta version? Always merge the new `RampageFiles` with your current one instead of replacing it.
+changelog:
+  - "Updated to game patch 1.0.1013.17"
+  - "Added new DLC Vehicles"
+  - "Added new DLC Peds"
+  - "Added new DLC Objects"
+  - "Added new DLC Weapons"
+links:
+  - { label: 5mods, url: "https://www.gta5-mods.com/scripts/rampage-trainer" }
+  - { label: Nexus Mods, url: "https://www.nexusmods.com/gta5enhanced/mods/90" }

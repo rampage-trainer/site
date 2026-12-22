@@ -1,0 +1,17 @@
+---
+import Base from './Base.astro';
+import Top from '../components/Top.astro';
+import { getGames } from '../lib/games';
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+const games = await getGames();
+---
+<Base title={`${title} | Rampage Trainer`} description={description} color="#a32117">
+  <Top games={games} />
+  <main class="band">
+    <article class="glass prose">
+      <h1>{title}</h1>
+      <slot />
+    </article>
+  </main>
+</Base>
